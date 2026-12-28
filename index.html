@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecurePass helps you generate strong, random passwords locally in your browser.">
+  <title>SecurePass | Password Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SecurePass home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 14v3"/></svg>
+      </span>
+      <span>Secure<span class="brand-light">Pass</span></span>
+    </a>
+    <nav class="top-nav">
+      <a href="#generator">Generator</a>
+      <a href="#tips">Security tips</a>
+      <span class="privacy-pill"><span class="status-dot"></span> Private by design</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-icon">✦</span> YOUR DIGITAL SAFETY STARTS HERE</div>
+      <h1>Stronger passwords.<br><span>Safer digital life.</span></h1>
+      <p class="hero-copy">Create unique, hard-to-guess passwords in seconds. Simple, secure and generated right inside your browser.</p>
+      <div class="trust-row">
+        <span><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg> Randomly generated</span>
+        <span><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg> No account needed</span>
+        <span><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></svg> Not stored or sent</span>
+      </div>
+    </section>
+
+    <section class="workspace" id="generator">
+      <div class="generator-card">
+        <div class="card-heading">
+          <div>
+            <div class="section-kicker">PASSWORD TOOLKIT</div>
+            <h2>Password generator</h2>
+            <p>Customize your password to match your needs.</p>
+          </div>
+          <div class="shield-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+        </div>
+
+        <div class="password-output">
+          <div class="output-label">YOUR NEW PASSWORD</div>
+          <div class="password-line">
+            <input id="passwordOutput" type="text" value="" placeholder="Your password will appear here" readonly aria-label="Generated password">
+            <button class="icon-button" id="toggleVisibility" type="button" aria-label="Hide password" title="Show or hide password">
+              <svg id="eyeIcon" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+            </button>
+            <button class="copy-button" id="copyButton" type="button" disabled>
+              <svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
+              <span id="copyLabel">Copy</span>
+            </button>
+          </div>
+          <div class="strength-area">
+            <div class="strength-top"><span>Password strength</span><strong id="strengthLabel" class="strength-muted">Not generated</strong></div>
+            <div class="strength-meter" aria-label="Password strength meter">
+              <span class="meter-segment"></span><span class="meter-segment"></span><span class="meter-segment"></span><span class="meter-segment"></span>
+            </div>
+            <p id="strengthHint">Generate a password to see its strength.</p>
+          </div>
+        </div>
+
+        <div class="settings">
+          <div class="setting-heading">
+            <label for="lengthSlider">Password length</label>
+            <output id="lengthValue" for="lengthSlider">16</output>
+          </div>
+          <input id="lengthSlider" class="range-slider" type="range" min="8" max="32" value="16">
+          <div class="range-ends"><span>8 characters</span><span>32 characters</span></div>
+
+          <div class="options-heading">Include character types</div>
+          <div class="options-grid">
+            <label class="option-card">
+              <input type="checkbox" id="uppercase" checked>
+              <span class="fake-check"></span>
+              <span class="option-text"><strong>Uppercase</strong><small>A – Z</small></span>
+            </label>
+            <label class="option-card">
+              <input type="checkbox" id="lowercase" checked>
+              <span class="fake-check"></span>
+              <span class="option-text"><strong>Lowercase</strong><small>a – z</small></span>
+            </label>
+            <label class="option-card">
+              <input type="checkbox" id="numbers" checked>
+              <span class="fake-check"></span>
+              <span class="option-text"><strong>Numbers</strong><small>0 – 9</small></span>
+            </label>
+            <label class="option-card">
+              <input type="checkbox" id="symbols" checked>
+              <span class="fake-check"></span>
+              <span class="option-text"><strong>Symbols</strong><small>! @ # $ %</small></span>
+            </label>
+          </div>
+          <p class="validation-message" id="validationMessage" role="alert"></p>
+          <button class="generate-button" id="generateButton" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+            Generate strong password
+          </button>
+          <p class="secure-note"><span class="tiny-lock">▣</span> Your password is generated locally and is never saved by this website.</p>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <div class="info-card score-card">
+          <div class="info-icon purple-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Why strong passwords matter</h3>
+          <p>Long, unique passwords make it harder for someone to guess or crack access to your online accounts.</p>
+          <div class="mini-stat-row"><span class="mini-stat">8–32</span><span>Choose a password length that suits the service.</span></div>
+        </div>
+        <div class="info-card checklist-card">
+          <div class="checklist-title"><h3>Security checklist</h3><span class="checklist-badge">GOOD HABITS</span></div>
+          <ul>
+            <li><span class="list-check">✓</span> Use a different password for every account</li>
+            <li><span class="list-check">✓</span> Prefer longer passwords</li>
+            <li><span class="list-check">✓</span> Avoid names and personal details</li>
+            <li><span class="list-check">✓</span> Turn on two-factor authentication</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tips-section" id="tips">
+      <div class="tips-heading">
+        <div class="section-kicker">STAY ONE STEP AHEAD</div>
+        <h2>Small habits. Better security.</h2>
+        <p>Follow these simple practices to protect your digital accounts.</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card"><div class="tip-number">01</div><h3>Make it unique</h3><p>Never reuse the same password across important accounts. A password manager can help you keep track.</p></article>
+        <article class="tip-card"><div class="tip-number">02</div><h3>Go longer</h3><p>Longer passwords or passphrases are generally harder to guess. Aim for 14 or more characters when possible.</p></article>
+        <article class="tip-card"><div class="tip-number">03</div><h3>Add another layer</h3><p>Enable two-factor authentication wherever it is available for an extra layer of account protection.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M12 14v3"/></svg></span><span>Secure<span class="brand-light">Pass</span></span></a>
+    <p>Educational capstone project · Passwords are generated in your browser.</p>
+    <span class="footer-year">© 2026 SecurePass</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
